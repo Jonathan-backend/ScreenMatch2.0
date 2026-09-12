@@ -21,7 +21,7 @@ public class Episodio {
         try {
             this.avaliacao = Double.valueOf(dadosEpisodio.avaliacao());
         } catch (NumberFormatException ex) {
-            this.avaliacao = 0.0;
+            this.avaliacao = (Double) 0.0;
         }
 
         try {
