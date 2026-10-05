@@ -155,5 +155,5 @@ Durante o desenvolvimento foram aplicados conceitos como:
 
 **Jonathan Gomes do Nascimento**
 
-- GitHub: https://github.com/mamoto22
+- GitHub: https://github.com/Jonathan-backend
 - LinkedIn: https://www.linkedin.com/in/jonathannasciment0/
