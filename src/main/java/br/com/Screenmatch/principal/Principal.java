@@ -34,6 +34,8 @@ public class Principal {
                     1 - Buscar séries
                     2 - Buscar episódios
                     3 - Listar séries buscadas
+                    4 - Buscar série por titulo
+                    5 - Buscar série por ator
                     0 - Sair                                 
                     """;
 
@@ -51,6 +53,13 @@ public class Principal {
                 case 3:
                     listarSeriesBuscadas();
                     break;
+
+                case 4:
+                    buscarSeriePorTitulo();
+                    break;
+                case 5:
+                    buscarSeriePorAtor();
+                    break;
                 case 0:
                     System.out.println("Saindo...");
                     break;
@@ -59,6 +68,9 @@ public class Principal {
             }
         }
         }
+
+
+
 
     private void buscarSerieWeb() {
         DadosSerie dados = getDadosSerie();
@@ -115,5 +127,24 @@ public class Principal {
                         .sorted(Comparator.comparing(Serie::getGenero))
                                 .forEach(System.out::println);
         dadosSeries.forEach(System.out::println);
+    }
+    private void buscarSeriePorTitulo() {
+        System.out.println("Escolha uma serie pelo nome: ");
+        var nomeSerie = leitura.nextLine();
+        Optional<Serie> serieBuscada = repositorio.findByTituloContainingIgnoreCase(nomeSerie);
+
+        if (serieBuscada.isPresent()){
+            System.out.println("Dados da série: " + serieBuscada.get());
+        } else{
+            System.out.println("Serie não encontrada");
+        }
+    }
+    private void buscarSeriePorAtor() {
+        System.out.println("Qaul o nome para busca?");
+        var nomeAtor = leitura.nextLine();
+        System.out.println("Avaliações a parti de que valor?");
+        var avaliacao = leitura.nextDouble();
+        List<Serie> seriesEncontradas = repositorio.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nomeAtor, avaliacao);
+        System.out.println(seriesEncontradas);
     }
 }
